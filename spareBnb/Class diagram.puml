@@ -1,0 +1,113 @@
+@startuml
+class com.sparebnb.sparebnb.Flat {
+- int numberOfRooms
++ int getNumberOfRooms()
++ void print()
+}
+
+
+class com.sparebnb.sparebnb.BookingSystem {
+- {static} BookingSystem instance
+- Map<String,User> bookings
++ {static} BookingSystem getInstance()
++ boolean makeBooking(String,User)
++ boolean releaseBooking(String)
++ User getBookingUser(String)
++ boolean isBooked(String)
++ void printAllBookings()
+}
+
+
+class com.sparebnb.sparebnb.HomeController {
+- void handleStartBooking(ActionEvent)
+}
+
+class com.sparebnb.sparebnb.Facility {
+- String name
+- String description
++ String getName()
++ String getDescription()
++ void print()
+}
+
+
+class com.sparebnb.sparebnb.BookingController {
+- ComboBox<String> itemComo
+- TextArea itemTextArea
+- Button bookButton
+- List<Accommodation> accommodations
+- User currentUser
++ void initialize()
+- void handleBooking()
+- void updateDetails(String)
+- void showMessage(String,String)
+- void setupAccommodations()
+}
+
+
+class com.sparebnb.sparebnb.LuxuryVilla {
+- boolean hasPrivatePool
++ boolean hasPrivatePool()
++ void print()
+}
+
+
+class com.sparebnb.sparebnb.User {
+- int userId
+- String name
+- String email
+- int loyaltyPoints
++ boolean bookAccommodation(Accommodation)
++ boolean releaseAccommodation(Accommodation)
++ void addLoyaltyPoints(int)
++ int getUserId()
++ String getName()
++ String getEmail()
++ int getLoyaltyPoints()
++ void setName(String)
++ void setEmail(String)
++ void makeBooking()
++ void cancelBooking()
++ void viewBooking()
++ void print()
+}
+
+
+abstract class com.sparebnb.sparebnb.Accommodation {
+- String name
+- String location
+- double pricePerNight
+- List<Facility> facilities
+- boolean isAvailable
++ boolean book()
++ boolean release()
++ boolean isAvailable()
++ String getStatus()
++ String getName()
++ String getLocation()
++ double getPricePerNight()
++ List<Facility> getFacilities()
++ void addFacility(Facility)
++ {abstract}void print()
+}
+
+
+class com.sparebnb.sparebnb.SpareBnBApp {
++ void start(Stage)
++ {static} void main(String[])
+}
+
+class com.sparebnb.sparebnb.Hotel {
+- int starRating
++ int getStarRating()
++ void print()
+}
+
+
+
+
+com.sparebnb.sparebnb.Accommodation <|-- com.sparebnb.sparebnb.Flat
+com.sparebnb.sparebnb.Accommodation <|-- com.sparebnb.sparebnb.LuxuryVilla
+javafx.application.Application <|-- com.sparebnb.sparebnb.SpareBnBApp
+com.sparebnb.sparebnb.Accommodation <|-- com.sparebnb.sparebnb.Hotel
+@enduml
